@@ -99,7 +99,7 @@ export default function WhyUsSection() {
 
           {/* Right Column: 16+ Trust Card (Span 6) */}
           <div className="lg:col-span-6" data-animate>
-            <div className="relative rounded-[2.5rem] bg-gradient-to-br from-[#FFF5F6] via-white to-[#FFF0F2] border border-[#FFE4E6] p-6 sm:p-8 lg:p-9 shadow-xl shadow-red-500/5 overflow-hidden">
+            <div className="relative rounded-[2.5rem] bg-gradient-to-br from-[#FFF5F6] via-white to-[#FFF0F2] border border-[#FFE4E6] p-6 sm:p-8 lg:p-7 xl:p-8 shadow-xl shadow-red-500/5 overflow-hidden">
               {/* Origami Paper Plane Doodle (Top Right) */}
               <svg
                 className="absolute top-3 right-28 sm:right-36 w-12 h-12 text-[#D32F2F]/40 select-none pointer-events-none"
@@ -160,9 +160,9 @@ export default function WhyUsSection() {
               </div>
 
               {/* Card Internal Grid: Text/Pills + Student Photo */}
-              <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
+              <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-5 lg:gap-4 xl:gap-5">
                 {/* Left side of card */}
-                <div className="flex-1 max-w-xs sm:max-w-[270px]">
+                <div className="w-full sm:flex-1 min-w-0">
                   {/* 16+ */}
                   <div className="text-6xl sm:text-7xl font-black tracking-tighter leading-none bg-gradient-to-r from-[#D32F2F] to-[#B71C1C] bg-clip-text text-transparent">
                     {whyUsData.card.stat}
@@ -178,22 +178,22 @@ export default function WhyUsSection() {
                     {whyUsData.card.description}
                   </p>
 
-                  {/* 4 Badges (2x2 grid) */}
-                  <div className="mt-5 grid grid-cols-2 gap-2">
+                  {/* 4 Badges */}
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {whyUsData.card.badges.map((badge) => (
                       <div
                         key={badge}
-                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/95 border border-red-100 shadow-xs text-[11px] sm:text-xs font-semibold text-[#0F172A]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 border border-red-100 shadow-xs text-[11px] sm:text-xs font-semibold text-[#0F172A] leading-tight"
                       >
                         <CheckCircle2 size={13} className="text-[#D32F2F] fill-[#FFCDD2] flex-shrink-0" />
-                        <span className="truncate">{badge}</span>
+                        <span>{badge}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Right side of card: Student Photo (Enlarged & Crisp) */}
-                <div className="w-56 sm:w-64 md:w-72 lg:w-76 xl:w-80 flex-shrink-0 flex justify-center -mb-6 sm:-mb-8 lg:-mb-9">
+                <div className="w-52 sm:w-56 md:w-64 lg:w-52 xl:w-64 flex-shrink-0 flex justify-center -mb-6 sm:-mb-8 lg:-mb-7 xl:-mb-8">
                   <img
                     src={whyUsData.card.image}
                     alt="Best Solution Student"
