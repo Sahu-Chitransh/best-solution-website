@@ -5,6 +5,7 @@ import {
   ArrowRight, ShieldCheck,
 } from 'lucide-react';
 import resultsData from '../content/results.json';
+import OptimizedImage from '../components/OptimizedImage';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Results() {
@@ -123,12 +124,11 @@ export default function Results() {
 
                 {/* Main Card Image Thumbnail */}
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-5 flex items-center justify-center p-2">
-                  <img
+                  <OptimizedImage
                     src={spot.image}
-                    alt={spot.name}
+                    alt={`${spot.name} — ${spot.rank} in ${spot.exam}, Best Solution Indore`}
                     className="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
-                    decoding="async"
                   />
                 </div>
 
@@ -215,12 +215,11 @@ export default function Results() {
               </div>
 
               {/* Poster Image */}
-              <img
+              <OptimizedImage
                 src={item.src}
-                alt={item.label}
+                alt={`${item.label} — Best Solution Coaching Classes, Indore`}
                 className="w-full h-full object-contain rounded-xl sm:rounded-2xl bg-white select-none transition-transform duration-300 group-hover:scale-102"
                 loading="lazy"
-                decoding="async"
               />
             </div>
           ))}

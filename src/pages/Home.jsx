@@ -2,10 +2,12 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles, ArrowRight,
-  ChevronLeft, ChevronRight, Download,
+  ChevronLeft, ChevronRight, Download, HelpCircle,
 } from 'lucide-react';
 import GoalCard from '../components/GoalCard';
+import OptimizedImage from '../components/OptimizedImage';
 import coursesData from '../content/courses.json';
+import { HOME_FAQS } from '../data/landingPages';
 import SectionHeader from '../components/SectionHeader';
 import EnquiryForm from '../components/EnquiryForm';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -84,13 +86,13 @@ function HeroSlider() {
               }`}
               aria-hidden={!isActive}
             >
-              <img
+              <OptimizedImage
                 src={slide.image}
-                alt={slide.alt || `Best Solution Banner ${idx + 1}`}
+                alt={slide.alt || `Best Solution Coaching Classes Vijay Nagar Indore Banner ${idx + 1}`}
                 className="w-full h-full object-cover object-center select-none"
+                pictureClassName="contents"
+                priority={idx === 0}
                 loading={idx === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchPriority={idx === 0 ? 'high' : 'auto'}
               />
             </div>
           );
@@ -144,6 +146,47 @@ function Marquee() {
   );
 }
 
+const GOAL_LANDING_MAP = {
+  doctor: '/neet-coaching-indore',
+  engineer: '/iit-jee-coaching-indore',
+  foundation: '/foundation-coaching-indore',
+};
+
+/* ── SEO H1 & Indore Campus Intro ── */
+function IndoreIntroSection() {
+  return (
+    <section className="bg-white border-b border-black/5 py-10 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#D32F2F]">
+          Vijay Nagar, Indore · Trusted Since 2010
+        </p>
+        <h1 className="mt-2 text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0A0A0A] max-w-4xl mx-auto leading-tight">
+          Best Coaching for{' '}
+          <span className="text-[#D32F2F]">IIT-JEE, NEET &amp; Foundation</span> in Vijay Nagar, Indore
+        </h1>
+        <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          3,800+ students mentored across Class 6–12 &amp; Droppers with small focused batches (25–30 students),
+          daily doubt clinics, AIR 1833 in JEE Advanced 2025, and 620/720 in NEET 2024.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold">
+          <Link to="/iit-jee-coaching-indore" className="rounded-full bg-[#FFEBEE] text-[#D32F2F] hover:bg-[#D32F2F] hover:text-white px-4 py-2 transition-colors">
+            IIT-JEE Coaching Indore
+          </Link>
+          <Link to="/neet-coaching-indore" className="rounded-full bg-sky-50 text-sky-700 hover:bg-sky-600 hover:text-white px-4 py-2 transition-colors">
+            NEET Coaching Indore
+          </Link>
+          <Link to="/foundation-coaching-indore" className="rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white px-4 py-2 transition-colors">
+            Foundation (Class 6–10)
+          </Link>
+          <Link to="/olympiad-coaching-indore" className="rounded-full bg-pink-50 text-pink-700 hover:bg-pink-600 hover:text-white px-4 py-2 transition-colors">
+            Olympiad &amp; IOQM
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Select Your Goal ── */
 function GoalSelector() {
   const ref = useScrollReveal();
@@ -173,7 +216,7 @@ function GoalSelector() {
             <GoalCard
               key={goal.id}
               goal={goal}
-              to={`/courses?goal=${goal.id}`}
+              to={GOAL_LANDING_MAP[goal.id] || `/courses?goal=${goal.id}`}
               className={`bs-animate-hidden bs-stagger-${i + 1}`}
               data-animate
             />
@@ -249,12 +292,11 @@ function ResultsGallery() {
               className="flex-shrink-0 w-40 sm:w-44 md:w-52 aspect-[3/4] rounded-2xl overflow-hidden border border-slate-200/90 bg-white p-1.5 sm:p-2 shadow-sm hover:shadow-xl hover:border-[#D32F2F] hover:-translate-y-1.5 transition-all duration-300 group flex items-center justify-center"
               aria-label={`View ${activeTab.toUpperCase()} result card`}
             >
-              <img
+              <OptimizedImage
                 src={src}
-                alt={`${activeTab.toUpperCase()} Achiever`}
+                alt={`${activeTab.toUpperCase()} Achiever — Best Solution Indore`}
                 className="w-full h-full object-contain rounded-xl bg-white select-none transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
-                decoding="async"
               />
             </Link>
           ))}
@@ -294,12 +336,11 @@ function TestimonialsSection() {
             >
               <div className="flex items-center gap-4">
                 {t.image ? (
-                  <img
+                  <OptimizedImage
                     alt={t.name}
                     className="w-14 h-14 rounded-full object-cover border-2 border-[#D32F2F]"
                     src={t.image}
                     loading="lazy"
-                    decoding="async"
                     width="56"
                     height="56"
                   />
@@ -378,12 +419,11 @@ function PamphletBanner() {
         {/* Pamphlet Image */}
         <div data-animate className="bs-animate-hidden bs-stagger-2 flex justify-center">
           <div className="bs-pamphlet-glow rounded-2xl overflow-hidden border border-white/10 max-w-sm">
-            <img
-              alt="Best Solution July 2026 Brochure"
+            <OptimizedImage
+              alt="Best Solution Coaching Classes July 2026 Brochure"
               className="w-full object-cover"
               src={brochureData.image}
               loading="lazy"
-              decoding="async"
             />
           </div>
         </div>
@@ -414,17 +454,43 @@ function CtaSection() {
   );
 }
 
+/* ── Home SEO FAQ Section (synced with FAQPage JSON-LD) ── */
+function FaqSection() {
+  return (
+    <section className="bg-[#FAFAFA] border-t border-black/5 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D32F2F]">
+          <HelpCircle size={15} /> Frequently Asked Questions
+        </div>
+        <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-[#0A0A0A]">
+          Everything Parents Ask Before Joining
+        </h2>
+        <div className="mt-8 grid md:grid-cols-2 gap-5">
+          {HOME_FAQS.map((faq) => (
+            <div key={faq.q} className="rounded-2xl bg-white border border-slate-200/80 p-6">
+              <h3 className="text-base font-bold text-[#0A0A0A]">{faq.q}</h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Home Page ── */
 export default function Home() {
   return (
     <div>
       <HeroSlider />
       <Marquee />
+      <IndoreIntroSection />
       <GoalSelector />
       <WhyUsSection />
       <ResultsGallery />
       <TestimonialsSection />
       <PamphletBanner />
+      <FaqSection />
       <CtaSection />
     </div>
   );

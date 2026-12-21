@@ -1,8 +1,117 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/scholarship",
+      "destination": "/star-test",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1",
+      "destination": "/blog/top-10-tips-to-ace-iit-jee-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2",
+      "destination": "/blog/how-to-crack-neet-in-first-attempt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/3",
+      "destination": "/blog/what-is-ccg-program-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/4",
+      "destination": "/blog/board-exam-strategy-2026-90-percent-roadmap",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5",
+      "destination": "/blog/why-early-olympiad-coaching-matters",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6",
+      "destination": "/blog/5-habits-to-beat-exam-stress",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7",
+      "destination": "/blog/time-management-hacks-for-jee-aspirants",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8",
+      "destination": "/blog/physics-shortcuts-for-jee-20-tricks",
+      "permanent": true
+    },
+    {
+      "source": "/blog/9",
+      "destination": "/blog/parents-guide-to-supporting-neet-aspirant",
+      "permanent": true
+    },
+    {
+      "source": "/blog/10",
+      "destination": "/blog/organic-chemistry-reaction-map-method-neet",
+      "permanent": true
+    },
+    {
+      "source": "/blog/11",
+      "destination": "/blog/how-mock-tests-doubled-board-scores",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(images|blog-images|news-images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }

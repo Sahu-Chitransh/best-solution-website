@@ -1,18 +1,5 @@
-import { useState } from 'react';
-
 /**
- * OptimizedImage — serves WebP with original fallback, prevents CLS, shows skeleton on load.
- *
- * Props:
- *   src        — original image path (e.g. "/images/hero/01.png")
- *   alt        — alt text (required for accessibility)
- *   width      — intrinsic width (number or string)
- *   height     — intrinsic height (number or string)
- *   className  — classes for the <img> element
- *   loading    — "lazy" (default) or "eager"
- *   priority   — if true, sets fetchpriority="high" and loading="eager"
- *   sizes      — responsive sizes attribute
- *   ...rest    — any other props forwarded to <img>
+ * OptimizedImage — serves local WebP with original fallback and safe external URL passthrough.
  */
 export default function OptimizedImage({
   src,
@@ -20,26 +7,27 @@ export default function OptimizedImage({
   width,
   height,
   className = '',
+  pictureClassName = 'contents',
   loading = 'lazy',
   priority = false,
   sizes,
   ...rest
 }) {
-  const [loaded, setLoaded] = useState(false);
-
   if (!src) return null;
 
-  // Derive WebP path: /images/foo.png → /images/foo.webp
-  const ext = src.substring(src.lastIndexOf('.'));
-  const webpSrc = ext && /\.(png|jpe?g)$/i.test(ext)
-    ? src.substring(0, src.lastIndexOf('.')) + '.webp'
-    : null;
+  const isLocal = src.startsWith('/') && !src.startsWith('//');
+  const dotIdx = src.lastIndexOf('.');
+  const ext = dotIdx !== -1 ? src.substring(dotIdx) : '';
+  const webpSrc =
+    isLocal && ext && /\.(png|jpe?g)$/i.test(ext)
+      ? src.substring(0, dotIdx) + '.webp'
+      : null;
 
   const imgLoading = priority ? 'eager' : loading;
   const fetchPriority = priority ? 'high' : undefined;
 
   return (
-    <picture>
+    <picture className={pictureClassName}>
       {webpSrc && <source srcSet={webpSrc} type="image/webp" sizes={sizes} />}
       <img
         src={src}
@@ -50,8 +38,7 @@ export default function OptimizedImage({
         decoding="async"
         fetchPriority={fetchPriority}
         sizes={sizes}
-        className={`${className} ${loaded ? '' : 'bg-slate-100 animate-pulse'}`}
-        onLoad={() => setLoaded(true)}
+        className={className}
         {...rest}
       />
     </picture>

@@ -74,10 +74,7 @@ const Contact = () => {
     <div className="min-h-screen bg-white pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
       
       {/* 1. HERO */}
-      <div 
-        ref={heroRef}
-        className="mb-16 opacity-0 translate-y-8 transition-all duration-1000 ease-out"
-      >
+      <div className="mb-16">
         <span className="inline-block text-[#D32F2F] bg-[#FFEBEE] rounded-full uppercase tracking-widest text-xs font-semibold px-3 py-1 mb-6">
           COME, SEE US
         </span>

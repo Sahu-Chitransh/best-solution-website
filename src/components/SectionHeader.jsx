@@ -1,4 +1,5 @@
-export default function SectionHeader({ eyebrow, title, description, dark }) {
+export default function SectionHeader({ eyebrow, title, description, dark, as = 'h2' }) {
+  const Heading = as;
   return (
     <div className="max-w-3xl text-left">
       {eyebrow && (
@@ -6,11 +7,11 @@ export default function SectionHeader({ eyebrow, title, description, dark }) {
           {eyebrow}
         </span>
       )}
-      <h2 className={`text-4xl sm:text-5xl font-black tracking-tighter ${
+      <Heading className={`text-4xl sm:text-5xl font-black tracking-tighter ${
         dark ? 'text-white' : 'text-[#0A0A0A]'
       }`}>
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed">
           {description}

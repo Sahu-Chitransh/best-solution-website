@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { Ban, Flame, Users, Award } from 'lucide-react';
 import aboutData from '../content/about.json';
+import OptimizedImage from '../components/OptimizedImage';
 
 const iconMap = { Ban, Flame, Users, Award };
 
@@ -37,7 +38,7 @@ export default function About() {
     <div ref={wrapRef}>
       {/* ============ HERO ============ */}
       <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bs-animate-hidden">
+        <div>
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#D32F2F] bg-[#FFEBEE] px-3 py-1 rounded-full mb-6">
             About Us · Since 2010
           </span>
@@ -58,19 +59,19 @@ export default function About() {
         </div>
 
         {/* Two images row (Full uncropped images) */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start bs-animate-hidden bs-stagger-2">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white p-2 sm:p-3">
-            <img
+            <OptimizedImage
               src={aboutData.images?.[0] || '/images/about/about1.jpg'}
-              alt="Best Solution Campus & Classroom"
+              alt="Best Solution Coaching Classes Campus & Classroom, Vijay Nagar Indore"
               className="w-full h-auto rounded-2xl object-contain select-none"
-              loading="lazy"
+              priority={true}
             />
           </div>
           <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white p-2 sm:p-3">
-            <img
+            <OptimizedImage
               src={aboutData.images?.[1] || '/images/about/about2.jpg'}
-              alt="Best Solution Mentorship & Learning"
+              alt="Best Solution Mentorship & Learning in Indore"
               className="w-full h-auto rounded-2xl object-contain select-none"
               loading="lazy"
             />
@@ -80,6 +81,9 @@ export default function About() {
 
       {/* ============ MISSION / VALUES 2×2 ============ */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A0A0A] mb-8">
+          What Drives Best Solution
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {(aboutData.values || []).map((v, i) => {
             const Icon = iconMap[v.icon] || Award;

@@ -51,31 +51,20 @@ const Testimonials = () => {
         
         {/* HERO SECTION */}
         <div className="text-center flex flex-col items-center mb-16">
-          <Reveal>
-            <div className="inline-flex items-center justify-center">
-              <span className="text-[#D32F2F] bg-[#FFEBEE] rounded-full uppercase tracking-widest text-xs font-semibold px-3 py-1 mb-6">
-                WORD ON THE GROUND
-              </span>
-            </div>
-          </Reveal>
+          <div className="inline-flex items-center justify-center">
+            <span className="text-[#D32F2F] bg-[#FFEBEE] rounded-full uppercase tracking-widest text-xs font-semibold px-3 py-1 mb-6">
+              WORD ON THE GROUND
+            </span>
+          </div>
           
-          <Reveal delay={100}>
-            <h1 className="font-black text-5xl sm:text-6xl md:text-7xl tracking-tighter text-black mb-2">
-              Students. Parents.
-            </h1>
-          </Reveal>
+          <h1 className="font-black text-5xl sm:text-6xl md:text-7xl tracking-tighter text-black mb-6 leading-[1.02]">
+            Students. Parents.
+            <span className="block text-[#D32F2F] mt-2">Real ranks.</span>
+          </h1>
           
-          <Reveal delay={200}>
-            <h1 className="font-black text-5xl sm:text-6xl md:text-7xl tracking-tighter text-[#D32F2F] mb-6">
-              Real ranks.
-            </h1>
-          </Reveal>
-          
-          <Reveal delay={300}>
-            <p className="text-slate-600 max-w-3xl mx-auto text-lg sm:text-xl">
-              Every testimonial below is from a verifiable student of Best Solution. Names, photos and ranks are used with consent.
-            </p>
-          </Reveal>
+          <p className="text-slate-600 max-w-3xl mx-auto text-lg sm:text-xl">
+            Every testimonial below is from a verifiable student of Best Solution. Names, photos and ranks are used with consent.
+          </p>
         </div>
 
         {/* TESTIMONIAL CARDS GRID */}

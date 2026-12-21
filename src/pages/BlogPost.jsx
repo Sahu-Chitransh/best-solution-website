@@ -3,6 +3,14 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Calendar, BookOpen, Share2, CheckCircle2 } from 'lucide-react';
 import blogData from '../content/blog.json';
 
+const CATEGORY_LANDING_MAP = {
+  'IIT-JEE': { label: 'Explore IIT-JEE Coaching in Indore', href: '/iit-jee-coaching-indore' },
+  NEET: { label: 'Explore NEET Coaching in Indore', href: '/neet-coaching-indore' },
+  OLYMPIAD: { label: 'Explore Olympiad & IOQM Coaching in Indore', href: '/olympiad-coaching-indore' },
+  BOARDS: { label: 'Explore Foundation Coaching (Class 6–10)', href: '/foundation-coaching-indore' },
+  CCG: { label: 'Explore All Courses in Vijay Nagar', href: '/courses' },
+};
+
 function useScrollReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -31,7 +39,9 @@ export default function BlogPost() {
   const contentRef = useScrollReveal();
   const relatedRef = useScrollReveal();
 
-  const post = (blogData.posts || []).find((p) => String(p.id) === String(id));
+  const post = (blogData.posts || []).find(
+    (p) => p.slug === id || String(p.id) === String(id)
+  );
 
   if (!post) {
     return (
@@ -83,7 +93,7 @@ export default function BlogPost() {
       </div>
 
       {/* ── Article Header ── */}
-      <header ref={heroRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 opacity-0 translate-y-8 transition-all duration-700 ease-out">
+      <header className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#D32F2F] bg-[#FFEBEE] px-3.5 py-1 rounded-full">
             {post.category}
@@ -172,7 +182,7 @@ export default function BlogPost() {
       )}
 
       {/* ── Main Article Body ── */}
-      <main ref={contentRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 opacity-0 translate-y-8 transition-all duration-700 delay-150 ease-out">
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-10 text-slate-700 leading-relaxed text-base sm:text-lg">
           {post.content && post.content.map((section, sIdx) => (
             <section key={sIdx} className="space-y-4">
@@ -212,14 +222,14 @@ export default function BlogPost() {
               Apply for Demo Class
             </Link>
             <Link
-              to="/contact"
+              to={(CATEGORY_LANDING_MAP[post.category] || { href: '/courses' }).href}
               className="rounded-full border border-white/20 bg-white/5 text-white px-8 py-3.5 text-sm font-semibold hover:bg-white/10 transition-colors"
             >
-              Contact Counsellor
+              {(CATEGORY_LANDING_MAP[post.category] || { label: 'Explore Courses' }).label}
             </Link>
           </div>
         </div>
-      </main>
+      </article>
 
       {/* ── Related Articles Section ── */}
       {relatedPosts.length > 0 && (
@@ -237,7 +247,7 @@ export default function BlogPost() {
             {relatedPosts.map((rPost) => (
               <Link
                 key={rPost.id}
-                to={`/blog/${rPost.id}`}
+                to={`/blog/${rPost.slug || rPost.id}`}
                 className="rounded-2xl border border-black/8 bg-white overflow-hidden hover:shadow-md transition-shadow group flex flex-col h-full"
               >
                 <div className={`h-36 w-full ${rPost.bgColor}`}></div>

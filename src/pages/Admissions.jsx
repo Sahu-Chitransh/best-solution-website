@@ -45,7 +45,7 @@ export default function Admissions() {
     <div className="bg-white min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-24">
         {/* Hero Section */}
-        <div ref={revealRef1} className="text-center space-y-6 opacity-0 translate-y-8 transition-all duration-700 ease-out flex flex-col items-center">
+        <div className="text-center space-y-6 flex flex-col items-center">
           <div className="text-[#D32F2F] bg-[#FFEBEE] rounded-full uppercase tracking-widest text-xs font-semibold px-3 py-1 inline-block">
             ADMISSIONS OPEN · BATCH {admissionsData.sessionYear}
           </div>

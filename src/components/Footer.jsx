@@ -25,17 +25,17 @@ const QUICK_LINKS = [
 ];
 
 const COURSE_LINKS = [
-  { label: 'IIT-JEE', href: '/courses?goal=engineer' },
-  { label: 'NEET', href: '/courses?goal=doctor' },
-  { label: 'Olympiads', href: '/courses?goal=foundation' },
-  { label: 'NTSE', href: '/courses?goal=foundation' },
-  { label: 'Foundation (8th–10th)', href: '/courses?goal=foundation' },
+  { label: 'IIT-JEE Coaching', href: '/iit-jee-coaching-indore' },
+  { label: 'NEET Coaching', href: '/neet-coaching-indore' },
+  { label: 'Olympiads & IOQM', href: '/olympiad-coaching-indore' },
+  { label: 'Foundation (6th–10th)', href: '/foundation-coaching-indore' },
   { label: 'Class 11 & 12', href: '/courses' },
+  { label: 'STAR Scholarship Test', href: '/star-test' },
 ];
 
 const USEFUL_LINKS = [
-  { label: 'Terms & Conditions', href: '/contact' },
-  { label: 'Privacy Policy', href: '/contact' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
 ];
 
 export default function Footer() {
@@ -255,10 +255,10 @@ export default function Footer() {
                   </a>
                   <span className="text-slate-500">·</span>
                   <a
-                    href="tel:07314088896"
+                    href="tel:07314080896"
                     className="hover:text-white transition-colors tracking-wide"
                   >
-                    0731-4088896
+                    0731-4080896
                   </a>
                 </div>
               </div>

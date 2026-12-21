@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Search, Clock, ExternalLink, Flame, Newspaper, BookOpen, ChevronRight, ArrowRight, TrendingUp, AlertCircle, Zap, X, ChevronLeft, Scissors, Image as ImageIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import OptimizedImage from '../components/OptimizedImage';
 import blogData from '../content/blog.json';
 
 /* ── Scroll reveal hook ── */
@@ -546,12 +547,11 @@ export default function Blog() {
                 {/* Image */}
                 <div className={`h-52 w-full relative overflow-hidden ${post.bgColor}`}>
                   {post.image && (
-                    <img
+                    <OptimizedImage
                       src={post.image}
                       alt={post.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       loading="lazy"
-                      decoding="async"
                     />
                   )}
                   {/* Gradient overlay */}
@@ -576,7 +576,7 @@ export default function Blog() {
                   </p>
                   <div className="flex items-center justify-between mt-6 pt-4 border-t border-black/5">
                     <time className="text-xs text-slate-500">{post.date}</time>
-                    <Link to={`/blog/${post.id}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] hover:text-[#D32F2F] transition-colors group-hover:gap-2.5">
+                    <Link to={`/blog/${post.slug || post.id}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] hover:text-[#D32F2F] transition-colors group-hover:gap-2.5">
                       Read <ArrowRight size={14} />
                     </Link>
                   </div>

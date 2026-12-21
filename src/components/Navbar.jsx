@@ -171,7 +171,7 @@ export default function Navbar() {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between h-18">
         {/* Logo */}
         <Link to="/" className="flex-shrink-0 flex items-center">
-          <img src={settingsData.logo} alt="Best Solution" className="h-11 sm:h-12 w-auto object-contain" width="120" height="48" decoding="async" fetchpriority="high" />
+          <img src={settingsData.logo} alt="Best Solution Coaching Classes, Vijay Nagar Indore" className="h-11 sm:h-12 w-auto object-contain" width="120" height="48" decoding="async" fetchPriority="high" />
         </Link>
 
         {/* Desktop nav */}

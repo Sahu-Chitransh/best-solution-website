@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { ExternalLink, Camera } from 'lucide-react';
 import InstagramIcon from '../components/InstagramIcon';
 import SectionHeader from '../components/SectionHeader';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import instagramData from '../content/instagram.json';
 
+const INITIAL_POSTS = 18;
+
 const Gallery = () => {
-  const headerRef = useScrollReveal();
+  const [visibleCount, setVisibleCount] = useState(INITIAL_POSTS);
   const statsRef = useScrollReveal();
   const gridRef = useScrollReveal();
 
@@ -23,12 +26,13 @@ const Gallery = () => {
   return (
     <div className="min-h-screen bg-gray-50 pt-24 pb-16">
       {/* Hero Section */}
-      <section ref={headerRef} className="container mx-auto px-4 mb-12">
-        <div className="max-w-4xl mx-auto text-center bs-animate-hidden" data-animate>
+      <section className="container mx-auto px-4 mb-12">
+        <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center justify-center p-3 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500 rounded-full mb-6 text-white shadow-lg shadow-red-500/20">
             <InstagramIcon size={32} />
           </div>
           <SectionHeader
+            as="h1"
             eyebrow="Life at Best Solution"
             title={sectionTitle}
             description="Catch a glimpse of our vibrant student life, faculty sessions, and top achievers."
@@ -79,7 +83,7 @@ const Gallery = () => {
           </div>
         ) : (
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 max-w-7xl mx-auto">
-            {posts.map((post, index) => {
+            {posts.slice(0, visibleCount).map((post, index) => {
               const imageSrc = getPostImage(post);
               const caption = getPostCaption(post);
               return (
@@ -134,6 +138,18 @@ const Gallery = () => {
           </div>
         )}
       </section>
+
+      {posts && posts.length > visibleCount && (
+        <div className="container mx-auto px-4 mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + 18)}
+            className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] hover:bg-[#D32F2F] text-white px-8 py-3.5 text-sm font-bold transition-colors shadow-md"
+          >
+            Load More Posts ({posts.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
     </div>
   );
 };
