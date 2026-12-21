@@ -15,46 +15,25 @@
       "image": "/images/samarth.png"
     },
     {
-      "name": "Anita Kulkarni",
-      "tag": "NEET 2024 - 645/720",
-      "quote": "Biology diagrams and NCERT drills every single day. That's why I could crack NEET in first attempt.",
-      "initials": "AK",
-      "image": ""
+      "name": "Krishna Sharma",
+      "tag": "JEE MAIN - 99.84%ILE",
+      "quote": "Strong fundamentals and regular tests at Best Solution helped me stay consistent and push my score to 99.84%ile.",
+      "initials": "KS",
+      "image": "/images/krishna.png"
     },
     {
-      "name": "Rohan Yadav",
-      "tag": "NTSE STAGE-2 SCHOLAR",
-      "quote": "The reasoning drills are honestly next level. I started weak and ended up NTSE stage-2.",
-      "initials": "RY",
-      "image": ""
+      "name": "Lakshyta Mahajan",
+      "tag": "JEE MAIN - 99.68%ILE",
+      "quote": "The structured guidance and instant doubt clearing gave me the confidence to tackle tough questions and score 99.68%ile.",
+      "initials": "LM",
+      "image": "/images/lakshyta.png"
     },
     {
-      "name": "Priya Mehta",
-      "tag": "CCG → CA FOUNDATION",
-      "quote": "The CCG program helped me realise I want commerce, not medical. Career counselling is gold here.",
-      "initials": "PM",
-      "image": ""
-    },
-    {
-      "name": "Vikram Singh",
-      "tag": "KVPY SA - 2023",
-      "quote": "Their Olympiad batch made complex problems feel like puzzles. Kavya ma'am is legendary.",
-      "initials": "VS",
-      "image": ""
-    },
-    {
-      "name": "Sneha Tiwari",
-      "tag": "CBSE BOARD - 96.4%",
-      "quote": "Small batch, personal attention, weekly tests. Board prep was almost stress-free.",
-      "initials": "ST",
-      "image": ""
-    },
-    {
-      "name": "Aditya Bhardwaj",
-      "tag": "IIT BOMBAY - CLASS OF 2027",
-      "quote": "The rank booster mocks were exactly the difficulty of JEE Advanced. Nothing was a surprise on exam day.",
-      "initials": "AB",
-      "image": ""
+      "name": "Jagrit Chaddha",
+      "tag": "JEE MAIN - 99.44%ILE",
+      "quote": "Continuous testing and personal mentoring kept my preparation on track and helped me achieve 99.44%ile.",
+      "initials": "JC",
+      "image": "/images/jagrit.png"
     }
   ]
 }
