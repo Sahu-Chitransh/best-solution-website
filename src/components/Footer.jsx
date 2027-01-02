@@ -83,7 +83,7 @@ export default function Footer() {
               {/* Logo + Header */}
               <div className="flex items-center gap-3 mb-3">
                 <img
-                  src="/images/jee/Best_Solution_LOGO.png"
+                  src="/images/jee/Best_Solution_LOGO.webp"
                   alt="Best Solution Coaching Classes"
                   className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-contain bg-white p-0.5 shadow-md flex-shrink-0"
                   loading="lazy"
@@ -247,19 +247,26 @@ export default function Footer() {
                   <Phone size={11} />
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <a
-                    href="tel:9425959956"
-                    className="hover:text-white transition-colors tracking-wide"
-                  >
-                    94259 59956
-                  </a>
-                  <span className="text-slate-500">·</span>
-                  <a
-                    href="tel:07314088896"
-                    className="hover:text-white transition-colors tracking-wide"
-                  >
-                    0731-4088896
-                  </a>
+                  {(contactData.phones || []).map((rawPhone, idx) => {
+                    const displayPhone = typeof rawPhone === 'string' ? rawPhone : (rawPhone && Object.values(rawPhone)[0]) || '';
+                    const digits = displayPhone.replace(/\D/g, '');
+                    const telHref = digits.length === 10
+                      ? `tel:+91${digits}`
+                      : digits.length === 11 && digits.startsWith('0')
+                        ? `tel:+91${digits.slice(1)}`
+                        : `tel:${digits}`;
+                    return (
+                      <span key={displayPhone || idx} className="inline-flex items-center gap-1.5">
+                        {idx > 0 && <span className="text-slate-500">·</span>}
+                        <a
+                          href={telHref}
+                          className="hover:text-white transition-colors tracking-wide"
+                        >
+                          {displayPhone}
+                        </a>
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -422,7 +429,7 @@ export default function Footer() {
       {/* Bottom Bar: Copyright & Credits */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
         <p className="text-center sm:text-left">
-          © 2026{' '}
+          © 2027{' '}
           <Link
             to="/"
             className="text-slate-200 hover:text-white transition-colors underline decoration-slate-600 underline-offset-2"

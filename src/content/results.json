@@ -14,7 +14,7 @@
       "rank": "AIR 1833",
       "tag": "All India Rank",
       "batch": "Pinnacle Program · 2-Year Classroom",
-      "image": "/images/results/08.png",
+      "image": "/images/results/08.webp",
       "accent": "#FFC107",
       "badge": "Gold Spotlight"
     },
@@ -24,7 +24,7 @@
       "rank": "99.48 %ile",
       "tag": "Top Percentile",
       "batch": "Classroom Program · Vijay Nagar",
-      "image": "/images/results/05.png",
+      "image": "/images/results/05.webp",
       "accent": "#D32F2F",
       "badge": "Star Performer"
     },
@@ -34,35 +34,35 @@
       "rank": "620 / 720",
       "tag": "Medical Pioneer",
       "batch": "Medical Explorer · 2-Year Intensive",
-      "image": "/images/results/NEET_01.png",
+      "image": "/images/results/NEET_01.webp",
       "accent": "#00A3FF",
       "badge": "Medical Star"
     }
   ],
   "jee": [
-    "/images/results/01.png",
-    "/images/results/02.png",
-    "/images/results/03.png",
-    "/images/results/04.png",
-    "/images/results/05.png",
-    "/images/results/06.png",
-    "/images/results/07.png",
-    "/images/results/08.png",
-    "/images/results/09.png",
-    "/images/results/10.png",
-    "/images/results/11.png",
-    "/images/results/12.png",
-    "/images/results/13.png",
-    "/images/results/14.png"
+    "/images/results/01.webp",
+    "/images/results/02.webp",
+    "/images/results/03.webp",
+    "/images/results/04.webp",
+    "/images/results/05.webp",
+    "/images/results/06.webp",
+    "/images/results/07.webp",
+    "/images/results/08.webp",
+    "/images/results/09.webp",
+    "/images/results/10.webp",
+    "/images/results/11.webp",
+    "/images/results/12.webp",
+    "/images/results/13.webp",
+    "/images/results/14.webp"
   ],
   "neet": [
-    "/images/results/NEET_01.png",
-    "/images/results/NEET_02.png",
-    "/images/results/NEET_03.png",
-    "/images/results/NEET_04.png",
-    "/images/results/NEET_05.png",
-    "/images/results/NEET_06.png",
-    "/images/results/NEET_07.png",
-    "/images/results/NEET_08.png"
+    "/images/results/NEET_01.webp",
+    "/images/results/NEET_02.webp",
+    "/images/results/NEET_03.webp",
+    "/images/results/NEET_04.webp",
+    "/images/results/NEET_05.webp",
+    "/images/results/NEET_06.webp",
+    "/images/results/NEET_07.webp",
+    "/images/results/NEET_08.webp"
   ]
 }

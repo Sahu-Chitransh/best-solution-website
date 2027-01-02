@@ -3,17 +3,17 @@
   "slides": [
     {
       "id": 1,
-      "image": "/images/hero/slide-1.jpg",
+      "image": "/images/hero/slide-1.webp",
       "alt": "Best Solution - Write the Future with BEST for IIT-JEE | NEET - Since 2010"
     },
     {
       "id": 2,
-      "image": "/images/hero/slide-2.jpg",
+      "image": "/images/hero/slide-2.webp",
       "alt": "Best Solution Classroom - जहां Doubt खत्म Rank शुरू"
     },
     {
       "id": 3,
-      "image": "/images/hero/slide-3.jpg",
+      "image": "/images/hero/slide-3.webp",
       "alt": "Best Solution Academic Pathways - School Syllabus to Competitive Exams"
     }
   ]

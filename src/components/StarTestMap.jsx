@@ -37,7 +37,7 @@ export default function StarTestMap() {
         <iframe
           src={venue.mapEmbed}
           className="w-full h-full border-0"
-          allowFullScreen=""
+          allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title="Best Solution STAR Test Center Map"

@@ -12,22 +12,16 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
-
-/* Grid background pattern */
-.bs-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
 }
 
 /* Marquee animation */
@@ -62,47 +56,6 @@
 .bs-stagger-4 { transition-delay: 0.4s; }
 .bs-stagger-5 { transition-delay: 0.5s; }
 .bs-stagger-6 { transition-delay: 0.6s; }
-
-/* Hero slider fade */
-@keyframes hero-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.bs-hero-animate {
-  animation: hero-fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes hero-image-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95) rotate(-2deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-.bs-hero-image-animate {
-  animation: hero-image-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Results gallery image hover */
-.bs-gallery-img {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-  cursor: pointer;
-}
-.bs-gallery-img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-}
 
 /* Lightbox */
 @keyframes lightbox-in {
@@ -234,10 +187,6 @@
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .bs-marquee-track {
-    animation: none;
-  }
-  .bs-hero-animate,
-  .bs-hero-image-animate {
     animation: none;
   }
   .bs-sparkle {

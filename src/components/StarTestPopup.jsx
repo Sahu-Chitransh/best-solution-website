@@ -16,7 +16,12 @@ export default function StarTestPopup() {
   useEffect(() => {
     if (isStarTestPage) return;
 
-    const dismissedUntil = localStorage.getItem(STORAGE_KEY);
+    let dismissedUntil = null;
+    try {
+      dismissedUntil = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors in restricted/private contexts
+    }
     const now = Date.now();
 
     if (!dismissedUntil || now > parseInt(dismissedUntil, 10)) {
@@ -32,12 +37,27 @@ export default function StarTestPopup() {
   const handleDismiss = () => {
     setIsOpen(false);
     // Dismiss for 24 hours
-    localStorage.setItem(STORAGE_KEY, (Date.now() + DISMISS_DURATION).toString());
+    try {
+      localStorage.setItem(STORAGE_KEY, (Date.now() + DISMISS_DURATION).toString());
+    } catch {
+      // Ignore storage access errors in restricted/private contexts
+    }
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') handleDismiss();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   const handleReopen = () => {
     setIsOpen(true);
   };
+
+  const examDatesLabel = (starTestData.dates || []).map((d) => d.date).filter(Boolean).join(' · ');
 
   return (
     <>
@@ -65,11 +85,12 @@ export default function StarTestPopup() {
 
       {/* Main Popup Modal */}
       {isOpen && !isStarTestPage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
           <div
-            className="relative w-full max-w-lg rounded-3xl overflow-hidden bg-gradient-to-br from-[#8B0000] via-[#A81010] to-[#5C0000] text-white shadow-2xl border-2 border-amber-400/30 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg rounded-3xl overflow-hidden bg-gradient-to-br from-[#8B0000] via-[#A81010] to-[#5C0000] text-white shadow-2xl border-2 border-amber-400/30"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="star-test-popup-title"
           >
             {/* Close Button */}
             <button
@@ -83,9 +104,12 @@ export default function StarTestPopup() {
             {/* Top Poster Art */}
             <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-black/20">
               <img
-                src={starTestData.images.posterCard}
+                src={starTestData.images?.posterCard}
                 alt="STAR Scholarship Test"
                 className="w-full h-full object-cover object-center"
+                width="1024"
+                height="1024"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#8B0000] via-transparent to-black/30" />
             </div>
@@ -94,10 +118,10 @@ export default function StarTestPopup() {
             <div className="p-6 sm:p-7 pt-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-[#FFD700] text-[11px] font-black uppercase tracking-wider mb-2">
                 <Sparkles size={12} />
-                <span>ADMISSIONS 2026-27 & 2027-28</span>
+                <span>ADMISSIONS 2027-28</span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
+              <h2 id="star-test-popup-title" className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
                 BEST SOLUTION STAR SCHOLARSHIP TEST
               </h2>
               <p className="text-xs sm:text-sm text-amber-100 font-['Caveat',cursive] text-lg font-bold mt-1">
@@ -124,23 +148,27 @@ export default function StarTestPopup() {
 
               {/* Dates & Location */}
               <div className="mt-4 p-3 rounded-2xl bg-black/25 text-xs text-white/90 space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <Calendar size={14} className="text-amber-400 flex-shrink-0" />
-                  <span><strong>परीक्षा तिथियाँ:</strong> 04 Oct · 25 Oct · 22 Nov 2026</span>
-                </div>
+                {examDatesLabel && (
+                  <div className="flex items-center gap-2">
+                    <Calendar size={14} className="text-amber-400 flex-shrink-0" />
+                    <span><strong>परीक्षा तिथियाँ:</strong> {examDatesLabel}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <MapPin size={14} className="text-amber-400 flex-shrink-0" />
                     <span>18/19 Vijay Nagar, Indore</span>
                   </div>
-                  <a
-                    href={starTestData.venue.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-amber-300 hover:underline font-semibold"
-                  >
-                    View Map →
-                  </a>
+                  {starTestData.venue?.mapUrl && (
+                    <a
+                      href={starTestData.venue.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300 hover:underline font-semibold"
+                    >
+                      View Map →
+                    </a>
+                  )}
                 </div>
               </div>
 

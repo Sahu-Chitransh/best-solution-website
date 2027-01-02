@@ -81,7 +81,7 @@ export default function ProgramCard({ program, trackId = 'doctor' }) {
           aria-label={`Apply for ${program.title}`}
         >
           <span className="flex items-center gap-2">
-            <Calendar size={14} /> ADMISSIONS OPEN 2026–27
+            <Calendar size={14} /> ADMISSIONS OPEN 2027–28
           </span>
           <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
         </Link>

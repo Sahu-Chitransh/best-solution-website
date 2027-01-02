@@ -9,11 +9,13 @@ export default function FloatingSocials() {
   const [open, setOpen] = useState(false);
 
   const primaryPhone = phoneStr(contactData.phones?.[0]) || '9425959956';
+  const phoneDigits = primaryPhone.replace(/\D/g, '');
+  const waPhone = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
 
   const socials = [
     {
       label: 'WhatsApp',
-      href: `https://wa.me/91${primaryPhone.replace(/\D/g, '')}`,
+      href: `https://wa.me/${waPhone}`,
       target: '_blank',
       bg: '#25D366',
       icon: (
@@ -52,6 +54,8 @@ export default function FloatingSocials() {
           target={s.target}
           rel={s.target ? 'noopener noreferrer' : undefined}
           aria-label={s.label}
+          aria-hidden={!open}
+          tabIndex={open ? 0 : -1}
           className="bs-social-icon group relative flex items-center justify-center w-11 h-11 rounded-full shadow-lg"
           style={{
             background: s.bg,
@@ -74,6 +78,7 @@ export default function FloatingSocials() {
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close social links' : 'Open social links'}
+        aria-expanded={open}
         className="bs-sparkle-btn relative flex items-center justify-center w-14 h-14 rounded-full shadow-xl transition-all duration-400 hover:shadow-2xl"
         style={{
           background: open

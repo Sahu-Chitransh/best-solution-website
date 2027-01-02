@@ -31,6 +31,20 @@ function NavDropdown({ link, isActive }) {
     return () => clearTimeout(timeout.current);
   }, []);
 
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    if (open) document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [open]);
+
+  const handleBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      leave();
+    }
+  };
+
   return (
     <div
       ref={ref}
@@ -38,12 +52,12 @@ function NavDropdown({ link, isActive }) {
       onMouseEnter={enter}
       onMouseLeave={leave}
       onFocus={enter}
-      onBlur={leave}
-      aria-haspopup="true"
-      aria-expanded={open}
+      onBlur={handleBlur}
     >
       <Link
         to={link.href}
+        aria-haspopup="true"
+        aria-expanded={open}
         className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors ${
           isActive
             ? 'text-[#D32F2F] border-b-2 border-[#D32F2F]'
@@ -129,6 +143,7 @@ function MobileDropdown({ link, isActive, onNavigate }) {
           onClick={() => setExpanded(!expanded)}
           className="p-2 text-slate-500 hover:text-[#D32F2F] transition-colors"
           aria-label={`Expand ${link.label}`}
+          aria-expanded={expanded}
         >
           <ChevronDown
             size={16}
@@ -171,7 +186,15 @@ export default function Navbar() {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between h-18">
         {/* Logo */}
         <Link to="/" className="flex-shrink-0 flex items-center">
-          <img src={settingsData.logo} alt="Best Solution" className="h-11 sm:h-12 w-auto object-contain" width="120" height="48" decoding="async" fetchpriority="high" />
+          <img
+            src={settingsData.logo ? settingsData.logo.replace(/\.(png|jpe?g)$/i, '.webp') : '/images/best_solution_logo_horizontal.webp'}
+            alt="Best Solution"
+            className="h-11 sm:h-12 w-auto object-contain"
+            width="201"
+            height="48"
+            decoding="async"
+            fetchPriority="high"
+          />
         </Link>
 
         {/* Desktop nav */}

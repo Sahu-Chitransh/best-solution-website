@@ -10,7 +10,7 @@
       "author": "Dr. Ajay Sharma",
       "authorRole": "Head of Physics · IIT Roorkee, ex-Allen",
       "bgColor": "bg-slate-200",
-      "image": "/blog-images/iitjee-tips.png",
+      "image": "/blog-images/iitjee-tips.webp",
       "keyTakeaways": [
         "Master foundational NCERT derivations before diving into shortcut tricks.",
         "Maintain a dedicated Mistake Notebook to turn negative marks into guaranteed scoring areas.",
@@ -67,7 +67,7 @@
       "author": "Dr. Sneha Verma",
       "authorRole": "Senior NEET Mentor · MBBS",
       "bgColor": "bg-blue-100",
-      "image": "/blog-images/neet-crack.png",
+      "image": "/blog-images/neet-crack.webp",
       "keyTakeaways": [
         "Aim for a 360/360 in Biology by memorizing NCERT diagrams, summaries, and scientist bios.",
         "Overcome Physics anxiety by focusing on high-weightage topics like Modern Physics & Optics.",
@@ -116,7 +116,7 @@
       "author": "Mr. Arjun Deshmukh",
       "authorRole": "Program Director · IIM Indore Alumnus",
       "bgColor": "bg-amber-100",
-      "image": "/blog-images/ccg-program.png",
+      "image": "/blog-images/ccg-program.webp",
       "keyTakeaways": [
         "CCG blends Quantitative Aptitude, Logical Reasoning, Verbal Ability & Applied Economics.",
         "Direct preparation for IPMAT (IIM Indore/Rohtak/Ranchi), CUET, CLAT & SAT.",
@@ -159,7 +159,7 @@
       "author": "Prof. Neeraj Mishra",
       "authorRole": "Senior Academic Lead · IIT BHU",
       "bgColor": "bg-rose-100",
-      "image": "/blog-images/board-exam.png",
+      "image": "/blog-images/board-exam.webp",
       "keyTakeaways": [
         "Competitive MCQs and Board subjective answers require fundamentally different presentation skills.",
         "Step-wise marks in Physics, Chemistry, and Math can salvage 15+ marks in every paper.",
@@ -201,7 +201,7 @@
       "author": "Ms. Kavya Iyer",
       "authorRole": "Olympiad Division Head · CMI, RMO Mentor",
       "bgColor": "bg-emerald-100",
-      "image": "/blog-images/olympiad.png",
+      "image": "/blog-images/olympiad.webp",
       "keyTakeaways": [
         "Olympiad training replaces superficial memorization with rigorous mathematical reasoning.",
         "Competitions like PRMO, RMO, NSEJS and INPhO provide early national benchmark exposure.",
@@ -242,7 +242,7 @@
       "author": "Ms. Ritu Jain",
       "authorRole": "Head of Student Counselling · MA Psychology",
       "bgColor": "bg-violet-100",
-      "image": "/blog-images/exam-stress.png",
+      "image": "/blog-images/exam-stress.webp",
       "keyTakeaways": [
         "Adopt the 50-10 study rhythm with zero-screen rest intervals.",
         "Physical movement and 7 hours of consistent sleep directly correlate with memory consolidation.",
@@ -290,7 +290,7 @@
       "author": "Er. Rajesh Kulkarni",
       "authorRole": "Senior Academic Mentor & JEE Strategist · IIT Delhi",
       "bgColor": "bg-orange-100",
-      "image": "/blog-images/time-management.png",
+      "image": "/blog-images/time-management.webp",
       "keyTakeaways": [
         "Divide your 16 waking hours into dedicated 4-hour deep work blocks rather than fragmented hourly sessions.",
         "Prioritize self-study problem solving in a 2:1 ratio over passive lecture watching and note rewriting.",
@@ -533,7 +533,7 @@
       "date": "01 Jun 2026",
       "source": "jeeadv.ac.in",
       "sourceUrl": "https://jeeadv.ac.in",
-      "image": "/news-images/jee-advanced-results.png",
+      "image": "/news-images/jee-advanced-results.webp",
       "isHot": true
     },
     {
@@ -545,7 +545,7 @@
       "date": "07 Aug 2026",
       "source": "mcc.nic.in",
       "sourceUrl": "https://mcc.nic.in",
-      "image": "/news-images/neet-results.png",
+      "image": "/news-images/neet-results.webp",
       "isHot": true
     },
     {
@@ -557,7 +557,7 @@
       "date": "16 Jul 2026",
       "source": "neet.nta.nic.in",
       "sourceUrl": "https://neet.nta.nic.in",
-      "image": "/news-images/neet-results.png",
+      "image": "/news-images/neet-results.webp",
       "isHot": false
     },
     {
@@ -569,7 +569,7 @@
       "date": "10 Aug 2026",
       "source": "csab.nic.in",
       "sourceUrl": "https://csab.nic.in",
-      "image": "/news-images/jee-advanced-results.png",
+      "image": "/news-images/jee-advanced-results.webp",
       "isHot": true
     },
     {
@@ -581,7 +581,7 @@
       "date": "13 May 2026",
       "source": "cbse.gov.in",
       "sourceUrl": "https://cbse.gov.in",
-      "image": "/news-images/cbse-results.png",
+      "image": "/news-images/cbse-results.webp",
       "isHot": false
     },
     {
@@ -593,7 +593,7 @@
       "date": "05 Aug 2026",
       "source": "livelaw.in",
       "sourceUrl": "https://livelaw.in",
-      "image": "/news-images/nta-reform.png",
+      "image": "/news-images/nta-reform.webp",
       "isHot": true
     },
     {
@@ -605,7 +605,7 @@
       "date": "18 Jul 2026",
       "source": "cbse.gov.in",
       "sourceUrl": "https://cbse.gov.in",
-      "image": "/news-images/cbse-results.png",
+      "image": "/news-images/cbse-results.webp",
       "isHot": false
     },
     {
@@ -617,7 +617,7 @@
       "date": "08 Aug 2026",
       "source": "jeemain.nta.nic.in",
       "sourceUrl": "https://jeemain.nta.nic.in",
-      "image": "/news-images/jee-main-2027.png",
+      "image": "/news-images/jee-main-2027.webp",
       "isHot": false
     },
     {
@@ -629,7 +629,7 @@
       "date": "23 Jun 2026",
       "source": "cuet.nta.nic.in",
       "sourceUrl": "https://cuet.nta.nic.in",
-      "image": "/news-images/cbse-results.png",
+      "image": "/news-images/cbse-results.webp",
       "isHot": false
     },
     {
@@ -641,44 +641,44 @@
       "date": "16 Jul 2026",
       "source": "neet.nta.nic.in",
       "sourceUrl": "https://neet.nta.nic.in",
-      "image": "/news-images/neet-cutoff.png",
+      "image": "/news-images/neet-cutoff.webp",
       "isHot": false
     }
   ],
   "newspaperCuttings": [
     {
       "id": "nc1",
-      "image": "/news-images/jee-advanced-results.png",
+      "image": "/news-images/jee-advanced-results.webp",
       "caption": "JEE Advanced 2026 — Shubham Kumar AIR 1 (330/360)",
       "source": "Times of India, 2 Jun 2026"
     },
     {
       "id": "nc2",
-      "image": "/news-images/neet-results.png",
+      "image": "/news-images/neet-results.webp",
       "caption": "NEET UG 2026 Re-Exam Results — 11.21 Lakh Qualify",
       "source": "Dainik Jagran, 17 Jul 2026"
     },
     {
       "id": "nc3",
-      "image": "/news-images/cbse-results.png",
+      "image": "/news-images/cbse-results.webp",
       "caption": "CBSE Class 12 Results 2026 — 85.20% Pass Rate",
       "source": "Hindustan Times, 14 May 2026"
     },
     {
       "id": "nc4",
-      "image": "/news-images/nta-reform.png",
+      "image": "/news-images/nta-reform.webp",
       "caption": "Supreme Court Orders NTA Overhaul — NEET May Go CBT",
       "source": "The Hindu, 6 Aug 2026"
     },
     {
       "id": "nc5",
-      "image": "/news-images/neet-cutoff.png",
+      "image": "/news-images/neet-cutoff.webp",
       "caption": "NEET 2026 Cutoff — General 213, OBC/SC/ST 177",
       "source": "Navbharat Times, 17 Jul 2026"
     },
     {
       "id": "nc6",
-      "image": "/news-images/jee-main-2027.png",
+      "image": "/news-images/jee-main-2027.webp",
       "caption": "JEE Main 2027 Registration Likely Oct–Nov 2026",
       "source": "Times of India, 9 Aug 2026"
     }

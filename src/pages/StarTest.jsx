@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
 import {
   Calendar,
   Sparkles,
@@ -7,48 +6,66 @@ import {
   HelpCircle,
   Download,
   Share2,
+  Check,
 } from 'lucide-react';
 import starTestData from '../content/starTest.json';
 import StarTestForm from '../components/StarTestForm';
 import StarTestMap from '../components/StarTestMap';
 
 export default function StarTest() {
-  const location = useLocation();
+  const [shareState, setShareState] = useState('idle'); // 'idle' | 'copied' | 'error'
+  const shareTimerRef = useRef(null);
 
   useEffect(() => {
-    // Scroll to form if #register hash is present
-    if (location.hash === '#register') {
-      const el = document.getElementById('register');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [location]);
+    return () => {
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+    };
+  }, []);
+
+  const showShareFeedback = (nextState) => {
+    setShareState(nextState);
+    if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+    shareTimerRef.current = setTimeout(() => setShareState('idle'), 2500);
+  };
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: starTestData.title,
-          text: `${starTestData.hindiTitle} - 90% तक Scholarship व ₹5 Cr Pool. अभी Register करें!`,
+          title: starTestData?.title || 'STAR Scholarship Test',
+          text: `${starTestData?.hindiTitle || ''} - 90% तक Scholarship व ₹5 Cr Pool. अभी Register करें!`,
           url: window.location.href,
         });
+        return;
       } catch (err) {
-        console.warn('Share cancelled', err);
+        if (err?.name === 'AbortError') return;
+        console.warn('Share cancelled or unavailable', err);
       }
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert('Link copied to clipboard!');
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        showShareFeedback('copied');
+      } else {
+        showShareFeedback('error');
+      }
+    } catch {
+      showShareFeedback('error');
     }
   };
+
+  const posterFull = starTestData?.images?.posterFull;
+  const dates = starTestData?.dates || [];
+  const contacts = starTestData?.contacts || [];
 
   return (
     <div className="bg-slate-50 min-h-screen text-[#0A0A0A]">
       {/* Top Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#8B0000] via-[#B71C1C] to-[#5C0000] text-white py-16 sm:py-24">
         {/* Glow & Sparkles */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FFD700]/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#FF4500]/20 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FFD700]/15 blur-3xl pointer-events-none" aria-hidden="true" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#FF4500]/20 blur-3xl pointer-events-none" aria-hidden="true" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -56,25 +73,29 @@ export default function StarTest() {
             <div className="lg:col-span-7 text-center lg:text-left">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FFD700] text-xs font-bold uppercase tracking-widest mb-6">
-                <Sparkles size={14} />
-                <span>BEST SOLUTION PRESENTS · {starTestData.academicSession}</span>
+                <Sparkles size={14} aria-hidden="true" />
+                <span>BEST SOLUTION PRESENTS · {starTestData?.academicSession}</span>
               </div>
 
               {/* Title */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
                 STAR SCHOLARSHIP <br />
-                <span className="text-[#FFD700] drop-shadow-md">TEST & REWARD</span>
+                <span className="text-[#FFD700] drop-shadow-md">TEST &amp; REWARD</span>
               </h1>
 
               {/* Hindi Slogan */}
-              <p className="mt-4 text-lg sm:text-2xl font-bold text-amber-100 font-['Caveat',cursive] tracking-wide">
-                &ldquo;{starTestData.hindiTitle}&rdquo;
-              </p>
+              {starTestData?.hindiTitle && (
+                <p className="mt-4 text-lg sm:text-2xl font-bold text-amber-100 font-['Caveat',cursive] tracking-wide">
+                  &ldquo;{starTestData.hindiTitle}&rdquo;
+                </p>
+              )}
 
               {/* Tagline */}
-              <div className="mt-3 inline-block bg-white/10 backdrop-blur-sm border border-amber-400/30 px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-                {starTestData.tagline}
-              </div>
+              {starTestData?.tagline && (
+                <div className="mt-3 inline-block bg-white/10 backdrop-blur-sm border border-amber-400/30 px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-white uppercase tracking-wider">
+                  {starTestData.tagline}
+                </div>
+              )}
 
               {/* Key Bullet Highlights */}
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
@@ -113,74 +134,97 @@ export default function StarTest() {
                 </a>
 
                 <button
+                  type="button"
                   onClick={handleShare}
+                  aria-live="polite"
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/25 transition-all"
                 >
-                  <Share2 size={16} />
-                  <span>शेयर करें (Share)</span>
+                  {shareState === 'copied' ? (
+                    <>
+                      <Check size={16} aria-hidden="true" />
+                      <span>लिंक कॉपी हुआ (Copied!)</span>
+                    </>
+                  ) : shareState === 'error' ? (
+                    <>
+                      <Share2 size={16} aria-hidden="true" />
+                      <span>एड्रेस बार से कॉपी करें</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 size={16} aria-hidden="true" />
+                      <span>शेयर करें (Share)</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
 
             {/* Right Poster Visual */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400/40 max-w-sm group">
-                <img
-                  src={starTestData.images.posterFull}
-                  alt="STAR Scholarship Test Poster"
-                  className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-500"
-                  fetchPriority="high"
-                />
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-between text-white text-xs font-bold">
-                  <span>📅 04 Oct · 25 Oct · 22 Nov</span>
-                  <a
-                    href={starTestData.images.posterFull}
-                    download="Best-Solution-STAR-Scholarship-Test-Poster.jpg"
-                    className="inline-flex items-center gap-1 text-amber-300 hover:text-white transition-colors"
-                  >
-                    <Download size={14} /> पोस्टर डाउनलोड
-                  </a>
+            {posterFull && (
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400/40 max-w-sm group">
+                  <img
+                    src={posterFull}
+                    alt="STAR Scholarship Test Poster"
+                    className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-500"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                  <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-between text-white text-xs font-bold gap-2">
+                    <span className="truncate">
+                      📅 {dates.map((d) => d.date?.replace(/\s*\d{4}$/, '')).filter(Boolean).join(' · ') || '04 Oct · 25 Oct · 22 Nov'}
+                    </span>
+                    <a
+                      href={posterFull}
+                      download="Best-Solution-STAR-Scholarship-Test-Poster"
+                      className="inline-flex items-center gap-1 text-amber-300 hover:text-white transition-colors shrink-0"
+                    >
+                      <Download size={14} aria-hidden="true" /> पोस्टर डाउनलोड
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Test Dates Ribbon */}
-      <section className="bg-amber-500 py-6 text-[#5C0000]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Calendar size={28} className="text-[#8B0000] flex-shrink-0" />
-              <div>
-                <h3 className="text-base sm:text-lg font-black tracking-tight leading-tight">
-                  TEST DATES · परीक्षा की तिथियाँ
-                </h3>
-                <p className="text-xs sm:text-sm font-semibold opacity-90">
-                  अपनी सुविधानुसार किसी भी एक तारीख को टेस्ट दे सकते हैं
-                </p>
+      {dates.length > 0 && (
+        <section className="bg-amber-500 py-6 text-[#5C0000]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Calendar size={28} className="text-[#8B0000] flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <h3 className="text-base sm:text-lg font-black tracking-tight leading-tight">
+                    TEST DATES · परीक्षा की तिथियाँ
+                  </h3>
+                  <p className="text-xs sm:text-sm font-semibold opacity-90">
+                    अपनी सुविधानुसार किसी भी एक तारीख को टेस्ट दे सकते हैं
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                {dates.map((d, idx) => (
+                  <div
+                    key={d.label || idx}
+                    className="px-4 py-2 rounded-xl bg-white/90 border border-[#8B0000]/15 shadow-sm text-center"
+                  >
+                    <div className="text-[10px] font-black uppercase tracking-widest text-[#8B0000]">
+                      {d.label}
+                    </div>
+                    <div className="text-sm sm:text-base font-black text-[#0A0A0A]">
+                      {d.date}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              {starTestData.dates.map((d) => (
-                <div
-                  key={d.label}
-                  className="px-4 py-2 rounded-xl bg-white/90 border border-[#8B0000]/15 shadow-sm text-center"
-                >
-                  <div className="text-[10px] font-black uppercase tracking-widest text-[#8B0000]">
-                    {d.label}
-                  </div>
-                  <div className="text-sm sm:text-base font-black text-[#0A0A0A]">
-                    {d.date}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Main Container: Form + Map */}
       <section className="py-16 sm:py-24" id="register">
@@ -197,34 +241,36 @@ export default function StarTest() {
               <StarTestMap />
 
               {/* Direct Helpline */}
-              <div className="rounded-3xl bg-white border border-slate-200/80 p-6 flex items-center gap-4 shadow-xl shadow-red-500/5">
-                <div className="w-12 h-12 rounded-full bg-[#D32F2F] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <Phone size={20} />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                    कॉल व सहायता हेल्पलाइन
+              {contacts.length > 0 && (
+                <div className="rounded-3xl bg-white border border-slate-200/80 p-6 flex items-center gap-4 shadow-xl shadow-red-500/5">
+                  <div className="w-12 h-12 rounded-full bg-[#D32F2F] text-white flex items-center justify-center flex-shrink-0 shadow-sm" aria-hidden="true">
+                    <Phone size={20} />
                   </div>
-                  <div className="font-black text-[#0A0A0A] text-base sm:text-lg flex flex-wrap gap-2 mt-0.5">
-                    {starTestData.contacts.map((c, idx) => (
-                      <a
-                        key={idx}
-                        href={c.link}
-                        className="hover:text-[#D32F2F] transition-colors"
-                      >
-                        {c.phone}
-                      </a>
-                    ))}
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                      कॉल व सहायता हेल्पलाइन
+                    </div>
+                    <div className="font-black text-[#0A0A0A] text-base sm:text-lg flex flex-wrap gap-2 mt-0.5">
+                      {contacts.map((c, idx) => (
+                        <a
+                          key={c.phone || idx}
+                          href={c.link}
+                          className="hover:text-[#D32F2F] transition-colors"
+                        >
+                          {c.phone}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 
           {/* FAQ Section */}
           <div className="mt-16 bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12">
             <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#D32F2F] uppercase mb-1">
-              <HelpCircle size={16} />
+              <HelpCircle size={16} aria-hidden="true" />
               FREQUENTLY ASKED QUESTIONS
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-[#0A0A0A] tracking-tight">

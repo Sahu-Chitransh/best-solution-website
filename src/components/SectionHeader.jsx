@@ -12,7 +12,9 @@ export default function SectionHeader({ eyebrow, title, description, dark }) {
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed">
+        <p className={`mt-5 text-base md:text-lg leading-relaxed ${
+          dark ? 'text-slate-300' : 'text-slate-600'
+        }`}>
           {description}
         </p>
       )}
