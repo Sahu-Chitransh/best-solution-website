@@ -28,38 +28,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <title>Best Solution Coaching Classes · IIT-JEE, NEET & CCG · Vijay Nagar, Indore</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', user => {
-          if (!user) {
-            window.netlifyIdentity.on('login', () => {
-              document.location.href = '/admin/';
-            });
-          }
-        });
-      }
-    </script>
-    <!-- Hidden Netlify Forms for build-time detection -->
-    <form name="star-scholarship-registration" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="fullName" />
-      <input type="text" name="grade" />
-      <input type="text" name="schoolName" />
-      <input type="text" name="parentName" />
-      <input type="text" name="mobile" />
-      <input type="text" name="whatsapp" />
-      <input type="text" name="city" />
-      <input type="text" name="district" />
-      <input type="text" name="state" />
-      <input type="text" name="dob" />
-      <input type="text" name="targetStream" />
-      <input type="text" name="source" />
-      <input type="text" name="photoName" />
-      <input type="text" name="submittedAt" />
-    </form>
   </body>
 </html>

@@ -75,7 +75,6 @@ export default function StarTestForm() {
     setSubmitting(true);
 
     const submissionData = {
-      'form-name': 'star-scholarship-registration',
       fullName: form.fullName.trim(),
       grade: form.grade,
       schoolName: form.schoolName.trim(),
@@ -93,18 +92,7 @@ export default function StarTestForm() {
     };
 
     try {
-      // 1. Dual-submit to Netlify Forms for guaranteed backend lead backup
-      try {
-        await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(submissionData).toString(),
-        });
-      } catch (netErr) {
-        console.warn('Netlify form submission note:', netErr);
-      }
-
-      // 2. Dual-submit to Google Sheets Webhook if URL is configured
+      // Submit to Google Sheets Webhook if URL is configured
       if (starTestData.googleSheetWebhookUrl) {
         try {
           await fetch(starTestData.googleSheetWebhookUrl, {
@@ -209,12 +197,9 @@ export default function StarTestForm() {
 
   return (
     <form
-      name="star-scholarship-registration"
       onSubmit={handleSubmit}
       className="bg-white rounded-3xl border border-red-100 p-6 sm:p-10 shadow-2xl shadow-red-950/5 relative"
     >
-      <input type="hidden" name="form-name" value="star-scholarship-registration" />
-
       {/* Header */}
       <div className="border-b border-slate-100 pb-5 mb-6">
         <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#D32F2F] uppercase mb-1">

@@ -23,20 +23,26 @@ export default function EnquiryForm({ title = 'Book a free demo class', subtitle
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name || !form.phone) return;
-    try {
-      await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'enquiry', ...form }).toString(),
-      });
-      setSubmitted(true);
-    } catch (err) {
-      console.error('Enquiry form submission error:', err);
-    }
+    if (!form.name.trim() || !form.phone.trim()) return;
+    setSubmitted(true);
   };
+
+  const phoneDigits = (settingsData.phone || '').replace(/\D/g, '');
+  const whatsappNumber = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
+  const whatsappMessage = [
+    'Hello Best Solution Coaching, I would like to enquire about a demo class.',
+    form.name.trim() && `Name: ${form.name.trim()}`,
+    form.phone.trim() && `Mobile: ${form.phone.trim()}`,
+    form.email.trim() && `Email: ${form.email.trim()}`,
+    form.grade && `Class: ${form.grade}`,
+    form.course && `Course: ${form.course}`,
+    form.message.trim() && `Message: ${form.message.trim()}`,
+  ].filter(Boolean).join('\n');
+  const whatsappHref = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
+    : null;
 
   if (submitted) {
     return (
@@ -45,17 +51,35 @@ export default function EnquiryForm({ title = 'Book a free demo class', subtitle
           ✓
         </div>
         <h3 className="text-2xl font-black text-[#0A0A0A] tracking-tight">
-          Enquiry Received!
+          Enquiry Ready!
         </h3>
         <p className="mt-2 text-sm text-slate-600 max-w-md">
-          Thank you <span className="font-semibold text-black">{form.name}</span>. Our counsellor will call you at <span className="font-mono font-semibold text-black">{form.phone}</span> within 2 hours to answer all your questions.
+          Thank you <span className="font-semibold text-black">{form.name}</span>. Please tap below to send your details on WhatsApp so our counsellor can reach you at <span className="font-mono font-semibold text-black">{form.phone}</span>.
         </p>
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center justify-center rounded-xl bg-emerald-600 text-white px-6 py-3 text-sm font-bold hover:bg-emerald-700 transition-colors"
+          >
+            Send Enquiry on WhatsApp
+          </a>
+        )}
+        {settingsData.phone && (
+          <a
+            href={settingsData.phoneLink || `tel:+${whatsappNumber}`}
+            className="mt-3 text-xs font-semibold text-slate-600 hover:text-[#D32F2F] transition-colors"
+          >
+            Or call us at {settingsData.phone}
+          </a>
+        )}
         <button
           onClick={() => {
             setSubmitted(false);
             setForm({ name: '', phone: '', email: '', grade: '', course: '', message: '' });
           }}
-          className="mt-6 text-xs font-bold uppercase tracking-wider text-[#D32F2F] hover:underline"
+          className="mt-5 text-xs font-bold uppercase tracking-wider text-[#D32F2F] hover:underline"
         >
           Submit another enquiry
         </button>
@@ -67,11 +91,7 @@ export default function EnquiryForm({ title = 'Book a free demo class', subtitle
     <form
       className="rounded-3xl border border-black/10 bg-white shadow-sm p-6 sm:p-8"
       onSubmit={handleSubmit}
-      name="enquiry"
-      method="POST"
-      data-netlify="true"
     >
-      <input type="hidden" name="form-name" value="enquiry" />
       <div className="mb-6">
         <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A0A0A]">
           {title}
@@ -163,7 +183,7 @@ export default function EnquiryForm({ title = 'Book a free demo class', subtitle
         Submit Enquiry
       </button>
       <p className="mt-3 text-center text-xs text-slate-500">
-        By submitting, you agree to receive a call/WhatsApp from our counsellor.
+        Next, send your enquiry directly on WhatsApp or call our counsellor.
       </p>
     </form>
   );

@@ -55,20 +55,25 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.mobile) return;
-    try {
-      await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact', ...formData }).toString(),
-      });
-      setSubmitted(true);
-    } catch (err) {
-      console.error('Contact form submission error:', err);
-    }
+    if (!formData.name.trim() || !formData.mobile.trim()) return;
+    setSubmitted(true);
   };
+
+  const primaryPhone = phoneStr(contactData.phones?.[0]);
+  const primaryPhoneDigits = primaryPhone.replace(/\D/g, '');
+  const whatsappNumber = primaryPhoneDigits.length === 10 ? `91${primaryPhoneDigits}` : primaryPhoneDigits;
+  const whatsappMessage = [
+    'Hello Best Solution Coaching, I have an enquiry.',
+    formData.name.trim() && `Name: ${formData.name.trim()}`,
+    formData.mobile.trim() && `Mobile: ${formData.mobile.trim()}`,
+    formData.email.trim() && `Email: ${formData.email.trim()}`,
+    formData.message.trim() && `Message: ${formData.message.trim()}`,
+  ].filter(Boolean).join('\n');
+  const whatsappHref = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
+    : null;
 
   return (
     <div className="min-h-screen bg-white pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
@@ -198,23 +203,40 @@ const Contact = () => {
                 <div className="w-12 h-12 rounded-full bg-[#D32F2F] text-white flex items-center justify-center text-xl font-bold mb-4">
                   ✓
                 </div>
-                <h3 className="text-xl font-bold text-[#0A0A0A]">Message Received!</h3>
+                <h3 className="text-xl font-bold text-[#0A0A0A]">Message Ready!</h3>
                 <p className="text-sm text-slate-600 mt-2 max-w-sm">
-                  Thanks for reaching out, <span className="font-semibold text-black">{formData.name}</span>. We'll get back to you shortly.
+                  Thanks for reaching out, <span className="font-semibold text-black">{formData.name}</span>. Tap below to send your message directly on WhatsApp so our team can respond right away.
                 </p>
+                {whatsappHref && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 text-white px-6 py-3 text-sm font-bold hover:bg-emerald-700 transition-colors"
+                  >
+                    Send on WhatsApp <ArrowRight size={16} />
+                  </a>
+                )}
+                {primaryPhone && (
+                  <a
+                    href={`tel:+${whatsappNumber}`}
+                    className="mt-3 text-xs font-semibold text-slate-600 hover:text-[#D32F2F] transition-colors"
+                  >
+                    Or call us at {primaryPhone}
+                  </a>
+                )}
                 <button
                   onClick={() => {
                     setSubmitted(false);
                     setFormData({ name: '', mobile: '', email: '', message: '' });
                   }}
-                  className="mt-6 text-xs font-bold uppercase tracking-wider text-[#D32F2F] hover:underline"
+                  className="mt-5 text-xs font-bold uppercase tracking-wider text-[#D32F2F] hover:underline"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-            <form onSubmit={handleSubmit} className="space-y-4" name="contact" method="POST" data-netlify="true">
-              <input type="hidden" name="form-name" value="contact" />
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className="text-xs font-mono font-semibold uppercase tracking-widest text-slate-500 mb-1.5 block">
